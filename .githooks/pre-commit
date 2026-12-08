@@ -37,7 +37,7 @@ set -euo pipefail
 
 # Fleet rules (obyw-one/shi-archi): a new finding in a staged file blocks the commit.
 staged_swift=$(git diff --cached --name-only --diff-filter=ACMR -- "*.swift")
-if [ -n "$staged_swift" ]; then "$(git rev-parse --show-toplevel)/scripts/fleet-lint.sh" $staged_swift || exit 1; fi
+if [ -n "$staged_swift" ]; then "$(git rev-parse --show-toplevel)"/[Ss]cripts/fleet-lint.sh $staged_swift || exit 1; fi
 
 BOLD="\033[1m"
 RED="\033[31m"
